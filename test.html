@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Reproductor</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .contenedor-video {
+            width: 80%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            /* Mantiene la forma de cine */
+            border: 2px solid #444;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Reproductor de Prueba de Damian</h1>
+
+    <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+        <input type="text" id="tmdbId" placeholder="Ingresa el ID de TMDB" style="padding: 8px; border: 1px solid #444; border-radius: 4px; background: #2a2a2a; color: white;">
+        <button onclick="updateTmdbId()" style="padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">Cargar</button>
+    </div>
+
+    <div class="contenedor-video">
+        <iframe
+            src="https://vimeus.com/e/movie?tmdb=508442&view_key=7PmUrDP6owVXYDNDDzTqVIoHjEh8RuW-dJ3jQybTcQ&theme=minimal&loader=v2&font=v2&overlay=v3&selector=v2&splash=v3"
+            width="100%" height="100%" frameborder="0" allowfullscreen referrerpolicy="origin"></iframe>
+    </div>
+
+    <p style="margin-top: 15px; color: #888; font-size: 0.8rem;">
+        Nota: Si el video no carga, es posible que el servidor externo esté caído o bloqueado.
+    </p>
+
+    <script>
+        function updateTmdbId() {
+            const tmdbId = document.getElementById('tmdbId').value.trim();
+            if (tmdbId) {
+                window.location.search = 'tmdb=' + encodeURIComponent(tmdbId);
+            }
+        }
+
+        // Load TMDB ID from URL if present
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tmdbId = urlParams.get('tmdb');
+            if (tmdbId) {
+                document.getElementById('tmdbId').value = tmdbId;
+                const iframe = document.querySelector('iframe');
+                const src = iframe.src.replace(/tmdb=\d+/, 'tmdb=' + tmdbId);
+                iframe.src = src;
+            }
+        });
+    </script>
+</body>
+
+</html>
